@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "AI Chat Navigator",
+  "version": "1.0.0",
+  "description": "Navigate long AI conversations with a custom timestamped sidebar.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://chatgpt.com/*",
+    "*://chat.openai.com/*",
+    "*://gemini.google.com/*",
+    "*://claude.ai/*",
+    "*://www.perplexity.ai/*",
+    "*://groq.com/*",
+    "*://chat.groq.com/*",
+    "*://poe.com/*",
+    "*://copilot.microsoft.com/*",
+    "*://chat.deepseek.com/*",
+    "*://chat.mistral.ai/*",
+    "*://pi.ai/*"
+  ],
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chatgpt.com/*",
+        "*://chat.openai.com/*",
+        "*://gemini.google.com/*",
+        "*://claude.ai/*",
+        "*://www.perplexity.ai/*",
+        "*://groq.com/*",
+        "*://chat.groq.com/*",
+        "*://poe.com/*",
+        "*://copilot.microsoft.com/*",
+        "*://chat.deepseek.com/*",
+        "*://chat.mistral.ai/*",
+        "*://pi.ai/*"
+      ],
+      "js": [
+        "src/content/content.jsx"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "index.html"
+  }
+}
